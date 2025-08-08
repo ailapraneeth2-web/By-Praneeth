@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Dear Sister</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: 'Pacifico', cursive;
+    }
+    .hidden-section {
+      display: none;
+    }
+    .visible-section {
+      display: block;
+    }
+    .highlighted {
+      color: red;
+    }
+    img, video {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-tr from-rose-100 to-violet-200 min-h-screen">
+  <header class="py-6 px-4 sm:px-8 bg-white/60 backdrop-blur-lg shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-4xl text-rose-600 drop-shadow-md">For My Dear Sister 💖</h1>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto py-10 px-4">
+    <section id="landingSection" class="visible-section text-center">
+      <h2 class="text-5xl text-violet-700 font-bold mb-6">Welcome, Teju!</h2>
+      <p class="text-xl text-gray-700 mb-8">A special space for every photo, video, and sweet memory 💫</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div onclick="showSection('photoMemories')" class="bg-white/80 rounded-xl shadow-lg p-6 hover:scale-105 transition-transform cursor-pointer">
+          <h3 class="text-2xl text-pink-600 font-semibold">📷 Photo Memories</h3>
+        </div>
+        <div onclick="showSection('videoMemories')" class="bg-white/80 rounded-xl shadow-lg p-6 hover:scale-105 transition-transform cursor-pointer">
+          <h3 class="text-2xl text-pink-600 font-semibold">🎞️ Video Memories</h3>
+        </div>
+        <div onclick="showSection('textMemories')" class="bg-white/80 rounded-xl shadow-lg p-6 hover:scale-105 transition-transform cursor-pointer">
+          <h3 class="text-2xl text-pink-600 font-semibold">📝 Text Memories</h3>
+        </div>
+
+        <div onclick="showSection('giftsSection')" class="bg-white/80 rounded-xl shadow-lg p-6 hover:scale-105 transition-transform cursor-pointer">
+          <h3 class="text-2xl text-blue-600 font-semibold">🎁 Gifts</h3>
+        </div>
+      </div>
+
+      <p class="text-lg text-gray-700 italic mt-10">Created with 💝 by your brother <span class="text-rose-600 font-bold">Praneeth</span></p>
+    </section>
+
+    <section id="photoMemories" class="hidden-section">
+      <button onclick="showSection('landingSection')" class="mb-4 px-4 py-2 bg-gray-200 rounded">⬅ Back</button>
+      <h2 class="text-3xl text-pink-700 font-bold mb-6">📷 Photo Memories</h2>
+      <form onsubmit="addItemWithText(event, 'photoList', 'image')" class="mb-6">
+        <input type="date" required class="p-2 rounded border w-full mb-2" />
+        <input type="file" accept="image/*" required class="p-2 rounded border w-full mb-2" />
+        <textarea placeholder="Say something about this photo..." class="p-2 rounded border w-full mb-2"></textarea>
+        <button class="bg-pink-600 text-white px-4 py-2 rounded">Add Photo</button>
+      </form>
+      <div id="photoList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="videoMemories" class="hidden-section">
+      <button onclick="showSection('landingSection')" class="mb-4 px-4 py-2 bg-gray-200 rounded">⬅ Back</button>
+      <h2 class="text-3xl text-pink-700 font-bold mb-6">🎞️ Video Memories</h2>
+      <form onsubmit="addItemWithText(event, 'videoList', 'video')" class="mb-6">
+        <input type="date" required class="p-2 rounded border w-full mb-2" />
+        <input type="file" accept="video/*" required class="p-2 rounded border w-full mb-2" />
+        <textarea placeholder="Say something about this video..." class="p-2 rounded border w-full mb-2"></textarea>
+        <button class="bg-pink-600 text-white px-4 py-2 rounded">Add Video</button>
+      </form>
+      <div id="videoList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="textMemories" class="hidden-section">
+      <button onclick="showSection('landingSection')" class="mb-4 px-4 py-2 bg-gray-200 rounded">⬅ Back</button>
+      <h2 class="text-3xl text-pink-700 font-bold mb-6">📝 Text Memories</h2>
+      <form onsubmit="addTextWithImage(event, 'textList')" class="mb-6">
+        <input type="date" required class="p-2 rounded border w-full mb-2" />
+        <textarea placeholder="Write your memory..." required class="p-2 rounded border w-full mb-2"></textarea>
+        <input type="file" accept="image/*" class="p-2 rounded border w-full mb-2" />
+        <button class="bg-pink-600 text-white px-4 py-2 rounded">Add Note</button>
+      </form>
+      <div id="textList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="giftsSection" class="hidden-section">
+      <button onclick="showSection('landingSection')" class="mb-4 px-4 py-2 bg-gray-200 rounded">⬅ Back</button>
+      <h2 class="text-3xl text-blue-700 font-bold mb-6">🎁 Gifts</h2>
+      <form onsubmit="addItemWithText(event, 'giftList', 'file')" class="mb-6">
+        <input type="date" required class="p-2 rounded border w-full mb-2" />
+        <input type="file" accept="image/*,video/*" required class="p-2 rounded border w-full mb-2" />
+        <textarea placeholder="Say something about this gift..." class="p-2 rounded border w-full mb-2"></textarea>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Add Gift</button>
+      </form>
+      <div id="giftList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('section').forEach(sec => {
+        sec.classList.add('hidden-section');
+        sec.classList.remove('visible-section');
+      });
+      document.getElementById(sectionId).classList.remove('hidden-section');
+      document.getElementById(sectionId).classList.add('visible-section');
+    }
+
+    function addItemWithText(event, listId, type) {
+      event.preventDefault();
+      const form = event.target;
+      const date = form.querySelector('input[type="date"]').value;
+      const fileInput = form.querySelector('input[type="file"]');
+      const file = fileInput.files[0];
+      const note = form.querySelector('textarea').value;
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const container = document.getElementById(listId);
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded shadow p-4';
+      const mediaHTML = file.type.startsWith('video/') ?
+        `<video controls class="w-full max-h-[400px] rounded" onclick="this.requestFullscreen()"><source src="${url}" type="${file.type}" /></video>` :
+        `<img src="${url}" class="w-full rounded object-cover" onclick="window.open('${url}', '_blank')" />`;
+      card.innerHTML = `<p class='text-sm mb-2 text-gray-600'>${date}</p>${mediaHTML}<p class="mt-2">${note}</p>` +
+        `<button onclick="this.parentElement.remove()" class="mt-2 bg-red-500 text-white text-sm px-3 py-1 rounded">Delete</button>`;
+      container.appendChild(card);
+      form.reset();
+    }
+
+    function addTextWithImage(event, listId) {
+      event.preventDefault();
+      const form = event.target;
+      const date = form.querySelector('input[type="date"]').value;
+      const text = form.querySelector('textarea').value;
+      const fileInput = form.querySelector('input[type="file"]');
+      const file = fileInput.files[0];
+      const container = document.getElementById(listId);
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded shadow p-4';
+      let imgHTML = '';
+      if (file) {
+        const url = URL.createObjectURL(file);
+        imgHTML = `<img src="${url}" class="w-full rounded object-cover mb-2" onclick="window.open('${url}', '_blank')" />`;
+      }
+      card.innerHTML = `<p class='text-sm mb-2 text-gray-600'>${date}</p>${imgHTML}<p>${text}</p>` +
+        `<button onclick="this.parentElement.remove()" class="mt-2 bg-red-500 text-white text-sm px-3 py-1 rounded">Delete</button>`;
+      container.appendChild(card);
+      form.reset();
+    }
+  </script>
+</body>
+</html>
